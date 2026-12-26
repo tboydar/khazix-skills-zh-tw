@@ -61,20 +61,20 @@
 
 ```mermaid
 flowchart TB
-  subgraph Think ["🧠 想清楚再動手"]
+  subgraph Think ["想清楚再動手"]
     direction LR
-    L["🧭 leader<br/>把一句話拆成可驗收的任務書"]
-    H["🔭 hv-analysis<br/>縱向歷史 × 橫向競爭地圖"]
+    L["🧭 leader<br/>把一句話拆成<br/>可驗收的任務書"]
+    H["🔭 hv-analysis<br/>縱向歷史 ×<br/>橫向競爭地圖"]
   end
-  subgraph Make ["🛠️ 產出與協作"]
+  subgraph Make ["產出與協作"]
     direction LR
-    A["🎭 agent-cast<br/>請其他模型出主意、審查或接手"]
-    W["✍️ khazix-writer<br/>用卡茲克的口吻寫長文"]
+    A["🎭 agent-cast<br/>請其他模型<br/>出主意、審查<br/>或接手"]
+    W["✍️ khazix-<br/>writer<br/>用卡茲克的<br/>口吻寫長文"]
   end
-  subgraph Care ["🧹 照顧專案與環境"]
+  subgraph Care ["照顧專案與環境"]
     direction LR
-    S["💽 storage-analyzer<br/>三色分級，找出能釋放的空間"]
-    N["🧹 neat-freak<br/>同步文件、規則與記憶"]
+    S["💽 storage-<br/>analyzer<br/>三色分級，找出<br/>能釋放的空間"]
+    N["🧹 neat-freak<br/>同步文件、規則<br/>與記憶"]
   end
   L -.->|"交辦任務"| A
   A -.->|"驗收後同步知識"| N
@@ -96,14 +96,14 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-  Q{"今天想完成什麼？"}
-  Q -->|"想法模糊，不知道怎麼交代"| L["🧭 leader<br/>先寫出目標、約束與完成條件"]
-  Q -->|"想了解一個產品、公司、概念或人物"| H["🔭 hv-analysis<br/>查證後產出橫縱分析報告"]
-  Q -->|"想請另一個模型出主意、審查或接手"| A["🎭 agent-cast<br/>提方案、看方案、交辦、審改動或問問"]
-  Q -->|"想把題材寫成長文"| W["✍️ khazix-writer<br/>先檢查 HKR 選題與素材"]
-  Q -->|"電腦空間不夠，想先看什麼佔位"| S["💽 storage-analyzer<br/>唯讀掃描，再決定要不要清理"]
-  Q -->|"剛改完，想同步文件、規則或記憶"| N["🧹 neat-freak<br/>核對實際變更與知識是否一致"]
-  Q -->|"只是想安裝"| I["📦 看下方的安裝方式<br/>或視覺指南的安裝路線圖"]
+  Q{"今天想完成<br/>什麼？"}
+  Q -->|"想法模糊，<br/>不知道怎麼交代"| L["🧭 leader<br/>先寫出目標、<br/>約束與完成條件"]
+  Q -->|"想了解一個產品、<br/>公司、概念或人物"| H["🔭 hv-analysis<br/>查證後產出<br/>橫縱分析報告"]
+  Q -->|"想請另一個模型<br/>出主意、審查或接手"| A["🎭 agent-cast<br/>提方案、看方案<br/>交辦、審改動<br/>或問問"]
+  Q -->|"想把題材<br/>寫成長文"| W["✍️ khazix-<br/>writer<br/>先檢查 HKR<br/>選題與素材"]
+  Q -->|"電腦空間不夠，<br/>想先看什麼佔位"| S["💽 storage-<br/>analyzer<br/>唯讀掃描，<br/>再決定要不要<br/>清理"]
+  Q -->|"剛改完，想同步<br/>文件、規則或記憶"| N["🧹 neat-freak<br/>核對實際變更<br/>與知識是否一致"]
+  Q -->|"只是想安裝"| I["📦 安裝方式<br/>看下方說明<br/>或視覺指南的<br/>安裝路線圖"]
   classDef decision fill:#FEF3C7,stroke:#D97706,color:#78350F;
   classDef skill fill:#EDE9FE,stroke:#7C3AED,color:#4C1D95;
   classDef plain fill:#F1F5F9,stroke:#64748B,color:#0F172A;

@@ -22,12 +22,12 @@ stateDiagram-v2
     state "部分完成" as Partial
     state "結果未確認" as Unknown
     [*] --> Pending
-    Pending --> Running: 使用者確認，請求通過整批驗證
-    Running --> Done: 全部項目完成並收到 done
-    Running --> Partial: 伺服器回報失敗，保留已完成項目
-    Running --> Unknown: 網路斷線或未收到 done
-    Partial --> Running: 再次確認後只送未完成項目
-    Unknown --> Pending: 重新掃描確認磁碟事實
+    Pending --> Running: 使用者確認，<br/>請求通過整批驗證
+    Running --> Done: 全部項目完成<br/>並收到 done
+    Running --> Partial: 伺服器回報失敗，<br/>保留已完成項目
+    Running --> Unknown: 網路斷線<br/>或未收到 done
+    Partial --> Running: 再次確認後<br/>只送未完成項目
+    Unknown --> Pending: 重新掃描<br/>確認磁碟事實
     Done --> [*]
 ```
 

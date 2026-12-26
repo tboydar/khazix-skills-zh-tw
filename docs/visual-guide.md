@@ -63,26 +63,26 @@
 ```mermaid
 flowchart LR
   subgraph Inputs ["📥 常見輸入"]
-    I1["🗣️ 一句模糊想法"]
-    I2["📄 素材、連結或草稿"]
-    I3["🧑‍💻 專案改動或文件"]
-    I4["💽 磁碟空間不足"]
+    I1["🗣️ 一句<br/>模糊想法"]
+    I2["📄 素材、連結<br/>或草稿"]
+    I3["🧑‍💻 專案改動<br/>或文件"]
+    I4["💽 磁碟空間<br/>不足"]
   end
-  subgraph Skills ["🧰 Khazix Skills · zh-TW"]
+  subgraph Skills ["🧰 Khazix<br/>Skills · zh-TW"]
     S1["🧭 leader"]
     S2["🎭 agent-cast"]
-    S3["💽 storage-analyzer"]
+    S3["💽 storage-<br/>analyzer"]
     S4["🧹 neat-freak"]
     S5["🔭 hv-analysis"]
-    S6["✍️ khazix-writer"]
+    S6["✍️ khazix-<br/>writer"]
   end
   subgraph Outputs ["📤 常見產出"]
     O1["可貼上的任務書"]
-    O2["核對後的第二意見與判斷"]
-    O3["互動式磁碟報告與清理建議"]
-    O4["同步後的文件、規則與記憶"]
-    O5["PDF／HTML 研究報告"]
-    O6["通過四層自檢的長文"]
+    O2["核對後的<br/>第二意見與判斷"]
+    O3["互動式磁碟報告<br/>與清理建議"]
+    O4["同步後的文件、<br/>規則與記憶"]
+    O5["PDF／HTML<br/>研究報告"]
+    O6["通過四層自檢<br/>的長文"]
   end
   I1 --> S1 --> O1
   I3 -->|"需要第二意見或審查"| S2 --> O2
@@ -111,21 +111,21 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-  R["📦 GitHub：tboydar/khazix-skills-zh-tw"]
+  R["📦 GitHub 倉庫<br/>tboydar/<br/>khazix-skills-<br/>zh-tw"]
   Q{"想怎麼安裝？"}
   R --> Q
-  Q -->|"只裝一個 Skill"| M["📁 手動放入整個 Skill 資料夾"]
-  Q -->|"六個一起裝、方便更新"| P["🧩 外掛市集安裝"]
-  M --> M1["🌐 所有專案：<br/>~/.claude/skills 或 ~/.agents/skills"]
-  M --> M2["📂 單一專案：<br/>.claude/skills 或 .agents/skills"]
-  P --> P1["Claude Code<br/>外掛名稱帶 khazix-skills-zh-tw: 前綴"]
-  P --> P2["Codex<br/>codex plugin 指令"]
-  M1 --> L["🤖 Agent 載入 SKILL.md 與配套檔"]
+  Q -->|"只裝一個 Skill"| M["📁 手動放入<br/>整個 Skill<br/>資料夾"]
+  Q -->|"六個一起裝、方便更新"| P["🧩 外掛市集<br/>安裝"]
+  M --> M1["🌐 所有專案：<br/>~/.claude/skills<br/>或<br/>~/.agents/skills"]
+  M --> M2["📂 單一專案：<br/>.claude/skills<br/>或<br/>.agents/skills"]
+  P --> P1["Claude Code<br/>外掛名稱帶<br/>khazix-skills-<br/>zh-tw: 前綴"]
+  P --> P2["Codex<br/>codex plugin<br/>指令"]
+  M1 --> L["🤖 Agent 載入<br/>SKILL.md<br/>與配套檔"]
   M2 --> L
   P1 --> L
   P2 --> L
-  L --> U["💬 用自然語言觸發，或輸入 /指令"]
-  W["⚠️ 外掛與手動請擇一，避免出現兩份相同 Skill"] -.-> P
+  L --> U["💬 用自然語言<br/>觸發，或輸入<br/>/指令"]
+  W["⚠️ 外掛與手動<br/>請擇一，避免<br/>出現兩份相同<br/>Skill"] -.-> P
   W -.-> M
   classDef source fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E;
   classDef action fill:#EDE9FE,stroke:#7C3AED,color:#4C1D95;
@@ -147,13 +147,13 @@ flowchart TB
 
 ```mermaid
 flowchart TD
-  U["⬆️ 上游 khazix-skills<br/>比對 commit 差異"] --> D{"是否為 aihot？"}
-  D -->|"是"| X["⛔ 排除<br/>不翻譯、不再分發"]
-  D -->|"否"| T["🈶 轉成台灣正體中文<br/>OpenCC 初轉與術語表"]
-  T --> C["✍️ 人工校稿<br/>台灣用語、引語、LICENSE"]
-  C --> V["🧪 本機驗證<br/>unittest、validate-package、eval、lint"]
-  V --> CI["☁️ GitHub Actions<br/>Ubuntu × macOS × Windows"]
-  CI -->|"全部通過"| P["🚀 推送 main；必要時建立 Release"]
+  U["⬆️ 上游<br/>khazix-skills<br/>比對 commit<br/>差異"] --> D{"是否為 aihot？"}
+  D -->|"是"| X["⛔ 排除<br/>不翻譯、<br/>不再分發"]
+  D -->|"否"| T["🈶 轉成台灣<br/>正體中文<br/>OpenCC 初轉<br/>與術語表"]
+  T --> C["✍️ 人工校稿<br/>台灣用語、<br/>引語、LICENSE"]
+  C --> V["🧪 本機驗證<br/>unittest、<br/>validate-<br/>package、<br/>eval、lint"]
+  V --> CI["☁️ GitHub<br/>Actions<br/>Ubuntu × macOS<br/>× Windows"]
+  CI -->|"全部通過"| P["🚀 推送 main；<br/>必要時建立<br/>Release"]
   CI -->|"失敗"| F["🔧 修正後重跑"]
   F --> V
   classDef ok fill:#DCFCE7,stroke:#16A34A,color:#14532D;
@@ -184,18 +184,18 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  Q{"想請其他模型做什麼？"}
-  Q -->|"還沒想到做法，想多看不同走法"| P["📋 plan・提方案<br/>各自獨立提出方案，不偷看目前方案"]
-  Q -->|"方案已寫好，想先找漏洞"| C["🔍 check・看方案<br/>唯讀、最多兩輪，回報事實出入與風險"]
-  Q -->|"有一件可獨立交辦、也能驗收的工作"| W["🛠 work・交辦工作<br/>在乾淨的獨立副本寫入，驗收後再合併"]
-  Q -->|"剛改完，想先審再交出去"| R["🧪 review・審改動<br/>帶入未提交改動與新檔，只看不改"]
-  Q -->|"卡關、報錯或想聽不同意見"| A["💬 ask・隨便問<br/>開放式問答，不預設執行任務"]
-  P --> N["🤖 主助手回到程式碼核對，再整合或定案"]
+  Q{"想請其他模型<br/>做什麼？"}
+  Q -->|"還沒想到做法，<br/>想多看不同走法"| P["📋 plan<br/>提方案<br/>各自獨立<br/>提出方案，<br/>不偷看目前方案"]
+  Q -->|"方案已寫好，<br/>想先找漏洞"| C["🔍 check<br/>看方案<br/>唯讀、最多<br/>兩輪，回報<br/>事實出入與風險"]
+  Q -->|"有一件可獨立交辦、<br/>也能驗收的工作"| W["🛠 work<br/>交辦工作<br/>在乾淨的<br/>獨立副本寫入，<br/>驗收後再合併"]
+  Q -->|"剛改完，<br/>想先審再交出去"| R["🧪 review<br/>審改動<br/>帶入未提交<br/>改動與新檔，<br/>只看不改"]
+  Q -->|"卡關、報錯<br/>或想聽不同意見"| A["💬 ask<br/>隨便問<br/>開放式問答，<br/>不預設執行任務"]
+  P --> N["🤖 主助手回到<br/>程式碼核對，<br/>再整合或定案"]
   C --> N
   W --> N
   R --> N
   A --> N
-  N --> O["✅ 採納、修正、合併或補件"]
+  N --> O["✅ 採納、<br/>修正、合併<br/>或補件"]
   classDef decision fill:#FEF3C7,stroke:#D97706,color:#78350F;
   classDef scene fill:#EDE9FE,stroke:#7C3AED,color:#4C1D95;
   classDef host fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E;
@@ -222,18 +222,18 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  U["👤 使用者：這部分交給 Codex 做"] --> M["🤖 主助手"]
-  M --> C{"目標目錄有未提交改動？"}
-  C -->|"有"| B["⛔ 先攔下<br/>要求先給乾淨的獨立目錄"]
-  C -->|"沒有"| T["📝 送出任務：目標和為什麼、不要動的、已排除做法、完成條件"]
-  B --> G["📁 主助手準備乾淨副本（例如 git worktree）"]
+  U["👤 使用者：<br/>這部分交給<br/>Codex 做"] --> M["🤖 主助手"]
+  M --> C{"目標目錄有<br/>未提交改動？"}
+  C -->|"有"| B["⛔ 先攔下<br/>要求先給<br/>乾淨的獨立目錄"]
+  C -->|"沒有"| T["📝 送出任務：<br/>目標和為什麼、<br/>不要動的、<br/>已排除做法、<br/>完成條件"]
+  B --> G["📁 主助手準備<br/>乾淨副本<br/>（例如 git<br/>worktree）"]
   G --> M
-  T --> W["🛠 其他模型在獨立目錄執行與驗證"]
-  W --> R["📨 回傳結果、改動、驗證與沒把握的事"]
-  R --> V["🔎 主助手檢查改動並重新執行驗證"]
+  T --> W["🛠 其他模型<br/>在獨立目錄<br/>執行與驗證"]
+  W --> R["📨 回傳結果、<br/>改動、驗證<br/>與沒把握的事"]
+  R --> V["🔎 主助手檢查<br/>改動並重新<br/>執行驗證"]
   V --> Q{"驗收通過？"}
-  Q -->|"是"| J["✅ 由主助手合併並提交"]
-  Q -->|"否"| F["↩️ 退回修正或重新交辦"]
+  Q -->|"是"| J["✅ 由主助手<br/>合併並提交"]
+  Q -->|"否"| F["↩️ 退回修正<br/>或重新交辦"]
   classDef user fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A;
   classDef host fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E;
   classDef guard fill:#FEF3C7,stroke:#D97706,color:#78350F;
@@ -296,17 +296,17 @@ sequenceDiagram
 
 ```mermaid
 flowchart TD
-  A["💡 一句模糊想法"] --> B["🔎 先自己查<br/>入口、失敗現象、驗收腳本、專案規則、CI"]
-  B --> B1["🧪 能安全實測就實測<br/>未執行的指令標為待驗證"]
-  B1 --> C{"還缺影響目標、範圍、授權或驗收的決定？"}
-  C -->|"是"| D["🙋 集中提問，每題附建議<br/>沉默不等於同意"]
+  A["💡 一句<br/>模糊想法"] --> B["🔎 先自己查<br/>入口、失敗現象<br/>驗收腳本、<br/>專案規則、CI"]
+  B --> B1["🧪 能安全實測<br/>就實測<br/>未執行的指令<br/>標為待驗證"]
+  B1 --> C{"還缺影響目標、<br/>範圍、授權或<br/>驗收的決定？"}
+  C -->|"是"| D["🙋 集中提問，<br/>每題附建議<br/>沉默不等於同意"]
   C -->|"否"| E["✍️ 撰寫任務書"]
   D --> E
-  E --> F["📋 任務書四要素<br/>目標、關鍵約束、完成條件、證據"]
-  F --> G["📨 貼到 /goal 或一般任務交辦"]
-  G --> H["🤖 執行者：可逆細節自行判斷"]
-  H --> I["🧪 主助手或使用者依證據驗收"]
-  N["⚠️ 寫任務書不授權開工、調用其他 Agent 或提高權限"] -.-> F
+  E --> F["📋 任務書<br/>四要素<br/>目標、關鍵約束<br/>完成條件、證據"]
+  F --> G["📨 貼到 /goal<br/>或一般任務交辦"]
+  G --> H["🤖 執行者：<br/>可逆細節<br/>自行判斷"]
+  H --> I["🧪 主助手或<br/>使用者依證據<br/>驗收"]
+  N["⚠️ 寫任務書<br/>不授權開工、<br/>調用其他<br/>Agent 或<br/>提高權限"] -.-> F
   classDef step fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E;
   classDef decide fill:#FEF3C7,stroke:#D97706,color:#78350F;
   classDef doc fill:#EDE9FE,stroke:#7C3AED,color:#4C1D95;
@@ -363,17 +363,17 @@ mindmap
 
 ```mermaid
 flowchart TD
-  A["💽 磁碟空間不足或想了解用量"] --> B["1️⃣ 唯讀掃描<br/>scan.py 產生 storage_scan.json"]
-  B --> C["2️⃣ 分析與分級<br/>前 5 大、神秘大目錄、三色分類"]
-  C --> D{"3️⃣ 要哪一種報告？"}
-  D -->|"預設：互動清理"| E["server.py 啟動本機服務<br/>127.0.0.1、隨機埠與隨機 token"]
-  D -->|"只需分享或留存"| F["build_report.py 產生靜態 HTML<br/>無操作按鈕"]
-  E --> G["📊 瀏覽器報告閱讀流<br/>總覽 → Top 5 → 執行建議 → 三色卡片 → 長期建議"]
+  A["💽 磁碟空間<br/>不足或想了解<br/>用量"] --> B["1️⃣ 唯讀掃描<br/>scan.py 產生<br/>storage_scan<br/>.json"]
+  B --> C["2️⃣ 分析與分級<br/>前 5 大、<br/>神秘大目錄、<br/>三色分類"]
+  C --> D{"3️⃣ 要哪一種<br/>報告？"}
+  D -->|"預設：互動清理"| E["server.py<br/>啟動本機服務<br/>127.0.0.1、<br/>隨機埠與<br/>隨機 token"]
+  D -->|"只需分享或留存"| F["build_report.py<br/>產生靜態<br/>HTML<br/>無操作按鈕"]
+  E --> G["📊 瀏覽器報告<br/>閱讀流<br/>總覽 →<br/>Top 5 →<br/>執行建議 →<br/>三色卡片 →<br/>長期建議"]
   F --> G
-  G --> H["4️⃣ 對話摘要<br/>可釋放估算、最該先清 2–3 項、最高風險一項"]
-  E -.->|"明確授權＋網頁逐次確認"| I["依白名單與整批驗證執行清理"]
-  I -.-> J["閒置 30 分鐘自動退出；Ctrl+C 也可停止"]
-  K["⚠️ 掃描全程唯讀；只請求分析不等於授權刪除"] -.-> B
+  G --> H["4️⃣ 對話摘要<br/>可釋放估算、<br/>最該先清<br/>2–3 項、<br/>最高風險一項"]
+  E -.->|"明確授權＋<br/>網頁逐次確認"| I["依白名單與<br/>整批驗證<br/>執行清理"]
+  I -.-> J["閒置 30 分鐘<br/>自動退出；<br/>Ctrl+C<br/>也可停止"]
+  K["⚠️ 掃描全程<br/>唯讀；只請求<br/>分析不等於<br/>授權刪除"] -.-> B
   classDef read fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E;
   classDef decision fill:#FEF3C7,stroke:#D97706,color:#78350F;
   classDef report fill:#EDE9FE,stroke:#7C3AED,color:#4C1D95;
@@ -395,19 +395,19 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-  subgraph Tiers ["磁碟項目的清理決策"]
-    G["🟢 可自動清理<br/>純快取、暫存、可再生且不影響功能"]
-    Y["🟡 需人工判斷<br/>含使用者資料或有判斷成本"]
-    R["🔴 謹慎清理<br/>有決策但不建議手刪"]
-    B["🔵 系統及其他<br/>正常應用、系統檔、零碎小檔"]
+  subgraph Tiers ["磁碟清理決策"]
+    G["🟢 可自動清理<br/>純快取、暫存、<br/>可再生且<br/>不影響功能"]
+    Y["🟡 需人工判斷<br/>含使用者資料<br/>或有判斷成本"]
+    R["🔴 謹慎清理<br/>有決策但<br/>不建議手刪"]
+    B["🔵 系統及其他<br/>正常應用、<br/>系統檔、<br/>零碎小檔"]
   end
-  G --> G1["移到垃圾桶（可還原）"]
-  G --> G2["直接刪除（需有 trash_paths）"]
-  Y --> Y1["在檔案管理器開啟"]
-  Y --> Y2["僅安全子路徑可移到垃圾桶<br/>永不直接刪"]
-  R --> R1["開啟位置或引導正常解除安裝"]
-  R --> R2["不提供刪除或解除安裝按鈕"]
-  B --> B1["只呈現在容量條，不進三色清理卡"]
+  G --> G1["移到垃圾桶<br/>（可還原）"]
+  G --> G2["直接刪除<br/>（需有<br/>trash_paths）"]
+  Y --> Y1["在檔案管理器<br/>開啟"]
+  Y --> Y2["僅安全子路徑<br/>可移到垃圾桶<br/>永不直接刪"]
+  R --> R1["開啟位置或<br/>引導正常<br/>解除安裝"]
+  R --> R2["不提供刪除<br/>或解除安裝<br/>按鈕"]
+  B --> B1["只呈現在容量條<br/>不進三色<br/>清理卡"]
   classDef green fill:#DCFCE7,stroke:#16A34A,color:#14532D;
   classDef yellow fill:#FEF9C3,stroke:#CA8A04,color:#713F12;
   classDef red fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D;
@@ -492,14 +492,14 @@ sequenceDiagram
 
 ```mermaid
 flowchart TD
-  T["🧹 說出潔癖、要求整理記憶，或使用 /neat"] --> S1["1️⃣ 先列全再判斷<br/>audit-inventory.sh 唯讀盤點：git 狀態、根目錄、上級規則候選、專案文件與工作流程"]
-  S1 --> S2["2️⃣ 找對不上<br/>比對本次改動、對話或 git diff；每個舊名稱搜全部知識檔案；核對 sync-matrix"]
-  S2 --> S3["3️⃣ 就地修正<br/>補現況、刪過期待辦與被推翻決定、同一事實只留一處、刪重複指標"]
-  S3 --> S4["4️⃣ 整理記憶<br/>只在被點名或要求時；機器產生記憶唯讀，只走官方入口"]
-  S4 --> S5["5️⃣ 核對與彙報<br/>每個檔判斷改不改、舊名再搜、指令路徑存在、連結沒斷、專案檢查跑一遍"]
-  S5 --> R["📋 固定格式<br/>潔癖收尾完成／影響／改動新建／待你確認／遺留"]
-  G["⚠️ 唯讀請求只給建議不改檔；不擅自提交、stash 或覆蓋未提交變更"] -.-> S3
-  H["✅ 授權內安全可逆的小修可直接做"] -.-> S3
+  T["🧹 說出潔癖、<br/>要求整理記憶，<br/>或使用 /neat"] --> S1["1️⃣ 先列全<br/>再判斷<br/>audit-inventory<br/>.sh<br/>唯讀盤點：<br/>git 狀態、<br/>根目錄、<br/>上級規則候選、<br/>專案文件與<br/>工作流程"]
+  S1 --> S2["2️⃣ 找對不上<br/>比對本次改動、<br/>對話或 git<br/>diff；<br/>每個舊名稱<br/>搜全部知識<br/>檔案；<br/>核對<br/>sync-matrix"]
+  S2 --> S3["3️⃣ 就地修正<br/>補現況、刪過期<br/>待辦與被推翻<br/>決定、同一事實<br/>只留一處、<br/>刪重複指標"]
+  S3 --> S4["4️⃣ 整理記憶<br/>只在被點名或<br/>要求時；<br/>機器產生記憶<br/>唯讀，只走<br/>官方入口"]
+  S4 --> S5["5️⃣ 核對與彙報<br/>每個檔判斷<br/>改不改、舊名<br/>再搜、指令路徑<br/>存在、連結<br/>沒斷、<br/>專案檢查<br/>跑一遍"]
+  S5 --> R["📋 固定格式<br/>潔癖收尾完成／<br/>影響／改動新建<br/>待你確認／遺留"]
+  G["⚠️ 唯讀請求<br/>只給建議<br/>不改檔；<br/>不擅自提交、<br/>stash 或覆蓋<br/>未提交變更"] -.-> S3
+  H["✅ 授權內安全<br/>可逆的小修<br/>可直接做"] -.-> S3
   classDef trigger fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A;
   classDef step fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E;
   classDef memory fill:#EDE9FE,stroke:#7C3AED,color:#4C1D95;
@@ -522,16 +522,16 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-  K["💡 一條需要留下的知識"] --> Q{"誰會讀它？"}
-  Q -->|"下一個在此專案工作的 Agent"| R["📏 規則檔案<br/>CLAUDE.md、AGENTS.md、rules"]
-  Q -->|"同事、下游與接手的人"| D["📘 README 與 docs"]
-  Q -->|"跨工作階段的 Agent 自己"| M["🧠 Agent 記憶"]
-  Q -->|"回頭查歷史的人"| G["🗂 Git 歷史、changelog、事故記錄"]
-  R --> R1["放：不告訴就會做錯的邊界、指令、約定、當前狀態"]
-  D --> D1["放：怎麼用、怎麼工作、怎麼維運"]
-  M --> M1["放：偏好、教訓、指向權威文件的短索引"]
-  G --> G1["放：過程、單次事故、版本敘事"]
-  R1 --> S["🎯 同一事實一處講全，其他位置放指標"]
+  K["💡 一條需要<br/>留下的知識"] --> Q{"誰會讀它？"}
+  Q -->|"下一個在此<br/>專案工作的<br/>Agent"| R["📏 規則檔案<br/>CLAUDE.md、<br/>AGENTS.md、<br/>rules"]
+  Q -->|"同事、下游<br/>與接手的人"| D["📘 README<br/>與 docs"]
+  Q -->|"跨工作階段<br/>的 Agent 自己"| M["🧠 Agent 記憶"]
+  Q -->|"回頭查歷史的人"| G["🗂 Git 歷史、<br/>changelog、<br/>事故記錄"]
+  R --> R1["放：不告訴<br/>就會做錯的<br/>邊界、<br/>指令、約定、<br/>當前狀態"]
+  D --> D1["放：怎麼用、<br/>怎麼工作、<br/>怎麼維運"]
+  M --> M1["放：偏好、<br/>教訓、<br/>指向權威文件<br/>的短索引"]
+  G --> G1["放：過程、<br/>單次事故、<br/>版本敘事"]
+  R1 --> S["🎯 同一事實<br/>一處講全，<br/>其他位置放指標"]
   D1 --> S
   M1 --> S
   G1 --> S
@@ -561,14 +561,14 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-  A["👤 使用者說了一句話"] --> B{"說的是哪一種？"}
-  B -->|"明確要刪工作區、分支、工作樹或臨時檔"| V["🔎 核對三件事<br/>改動已合併並上線、工作區無未提交、要刪的內容沒有別處找不到"]
-  V --> C{"都在授權內且三項成立？"}
-  C -->|"是"| D["✅ 直接做，彙報不再問"]
-  C -->|"否"| E["📋 列出具體項目與理由再問"]
-  B -->|"說整理文件與記憶，或只是唯讀請求"| F["📝 只同步、列候選或給建議，不刪檔"]
-  B -->|"其他高風險動作：改名、停服務、動權限金鑰、不可逆遷移、對外發訊"| G["⏸️ 沒有明確授權只列待決"]
-  N["⚠️ 舊、大、被 ignore、工作階段結束都不能單獨證明可刪；無版本管理時除非點名否則先列候選"] -.-> V
+  A["👤 使用者說了<br/>一句話"] --> B{"說的是哪一種？"}
+  B -->|"明確要刪工作區、<br/>分支、工作樹<br/>或臨時檔"| V["🔎 核對三件事<br/>改動已合併<br/>並上線、<br/>工作區無<br/>未提交、<br/>要刪的內容<br/>沒有別處找不到"]
+  V --> C{"都在授權內<br/>且三項成立？"}
+  C -->|"是"| D["✅ 直接做，<br/>彙報不再問"]
+  C -->|"否"| E["📋 列出<br/>具體項目與<br/>理由再問"]
+  B -->|"說整理文件與記憶，<br/>或只是唯讀請求"| F["📝 只同步、<br/>列候選或<br/>給建議，<br/>不刪檔"]
+  B -->|"其他高風險動作：<br/>改名、停服務、<br/>動權限金鑰、<br/>不可逆遷移、<br/>對外發訊"| G["⏸️ 沒有明確<br/>授權只列待決"]
+  N["⚠️ 舊、大、<br/>被 ignore、<br/>工作階段結束<br/>都不能單獨<br/>證明可刪；<br/>無版本管理時<br/>除非點名<br/>否則先列候選"] -.-> V
   classDef user fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A;
   classDef decide fill:#FEF3C7,stroke:#D97706,color:#78350F;
   classDef check fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E;
@@ -600,19 +600,19 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  A["🔭 研究問題與對象類型<br/>產品、公司、概念或人物"] --> B["🕰️ 縱向線<br/>從誕生到今天的因果故事：版本、決策、策略轉向等"]
-  A --> C["🗺️ 橫向線<br/>今天的競爭地圖：競品、替代方案、定位與比較"]
-  A --> D["🗣️ 使用者真實聲音<br/>實際使用者的經驗、評價與抱怨"]
-  B --> E["🏷️ 證據標示與一手來源表<br/>單一來源、有分歧、暫缺、推斷；記下 URL、發生時間、發布時間、來源性質、查閱日期"]
+  A["🔭 研究問題<br/>與對象類型<br/>產品、公司、<br/>概念或人物"] --> B["🕰️ 縱向線<br/>從誕生到今天<br/>的因果故事：<br/>版本、決策、<br/>策略轉向等"]
+  A --> C["🗺️ 橫向線<br/>今天的競爭<br/>地圖：競品、<br/>替代方案、<br/>定位與比較"]
+  A --> D["🗣️ 使用者<br/>真實聲音<br/>實際使用者的<br/>經驗、評價<br/>與抱怨"]
+  B --> E["🏷️ 證據標示<br/>與一手來源表<br/>單一來源、<br/>有分歧、暫缺、<br/>推斷；記下<br/>URL、<br/>發生時間、<br/>發布時間、<br/>來源性質、<br/>查閱日期"]
   C --> E
   D --> E
-  B --> F["✨ 橫縱交會<br/>歷史如何塑造今天位置、優勢與劣勢來源、三個劇本與可觀察訊號"]
+  B --> F["✨ 橫縱交會<br/>歷史如何塑造<br/>今天位置、<br/>優勢與劣勢來源<br/>三個劇本與<br/>可觀察訊號"]
   C --> F
   D --> F
-  E --> G["🧭 查夠了再寫<br/>對照 references/schema.json 檢查缺漏"]
+  E --> G["🧭 查夠了再寫<br/>對照<br/>references/<br/>schema.json<br/>檢查缺漏"]
   F --> G
-  G --> H["📝 寫作：節奏、前後呼應、章節小標<br/>刪套話與無來源的具體事實，查不到寫「該資訊暫缺」"]
-  H --> I["📑 報告結構<br/>一句話定義 → 縱向分析 → 橫向分析 → 橫縱交會洞察 → 資訊來源"]
+  G --> H["📝 寫作：<br/>節奏、<br/>前後呼應、<br/>章節小標<br/>刪套話與<br/>無來源的<br/>具體事實，<br/>查不到寫<br/>「該資訊暫缺」"]
+  H --> I["📑 報告結構<br/>一句話定義 →<br/>縱向分析 →<br/>橫向分析 →<br/>橫縱交會洞察<br/>→ 資訊來源"]
   classDef start fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A;
   classDef axis fill:#EDE9FF,stroke:#7C3AED,color:#4C1D95;
   classDef evidence fill:#FEF3C7,stroke:#D97706,color:#78350F;
@@ -644,15 +644,15 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-  M["📝 Markdown 原稿<br/>研究時間、所屬領域、研究對象類型"] --> Q{"要交付哪種格式？"}
-  S["📚 第五章資訊來源<br/>有序列表：標題、URL、發布日期、來源性質、查閱日期"] -.-> Q
-  Q -->|"PDF"| P["md_to_pdf.py input.md output.pdf<br/>同時產生 PDF 與 HTML"]
-  Q -->|"HTML"| H["md_to_pdf.py input.md output.html<br/>只產 HTML，不需 WeasyPrint"]
+  M["📝 Markdown<br/>原稿<br/>研究時間、<br/>所屬領域、<br/>研究對象類型"] --> Q{"要交付哪種<br/>格式？"}
+  S["📚 第五章<br/>資訊來源<br/>有序列表：<br/>標題、URL、<br/>發布日期、<br/>來源性質、<br/>查閱日期"] -.-> Q
+  Q -->|"PDF"| P["md_to_pdf.py<br/>input.md<br/>output.pdf<br/>同時產生<br/>PDF 與 HTML"]
+  Q -->|"HTML"| H["md_to_pdf.py<br/>input.md<br/>output.html<br/>只產 HTML，<br/>不需<br/>WeasyPrint"]
   Q -->|"只要 Markdown"| D["📤 直接交原稿"]
-  Q -->|"Obsidian"| O["🗂️ 存到指定 vault 後讀回核對"]
-  P --> V["👀 實際開啟產物核對<br/>標題、中文、表格與分頁"]
+  Q -->|"Obsidian"| O["🗂️ 存到指定<br/>vault 後<br/>讀回核對"]
+  P --> V["👀 實際開啟<br/>產物核對<br/>標題、中文、<br/>表格與分頁"]
   H --> V
-  V --> R["📦 交付 PDF（可同時保留同名 .md）"]
+  V --> R["📦 交付 PDF<br/>（可同時保留<br/>同名 .md）"]
   V --> R2["📦 交付 HTML"]
   classDef input fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A;
   classDef decide fill:#FEF3C7,stroke:#D97706,color:#78350F;
@@ -685,20 +685,20 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-  A["📄 素材與想法"] --> B["1️⃣ 理解素材與 HKR 選題<br/>H 有趣懸念、K 資訊量、R 情緒共鳴"]
-  B --> C{"HKR 至少中兩項？"}
-  C -->|"只中一項或零項"| D["💬 主動溝通，調整選題或角度"]
+  A["📄 素材與想法"] --> B["1️⃣ 理解素材<br/>與 HKR 選題<br/>H 有趣懸念、<br/>K 資訊量、<br/>R 情緒共鳴"]
+  B --> C{"HKR 至少<br/>中兩項？"}
+  C -->|"只中一項或零項"| D["💬 主動溝通，<br/>調整選題或角度"]
   D -.-> B
-  C -->|"三項兼備的 S 級，或至少兩項"| E["2️⃣ 分清材料來源"]
-  E --> E1["必須來自使用者<br/>第一手觀察與真實經歷、核心創意角度、情緒真實表達、把資料寫成對人的同理心"]
-  E --> E2["可放手讓 AI 幫忙<br/>找證據佐證、找類比、按角度擴寫、補充學科背景、梳理邏輯結構"]
+  C -->|"三項兼備的 S 級，<br/>或至少兩項"| E["2️⃣ 分清<br/>材料來源"]
+  E --> E1["必須來自使用者<br/>第一手觀察與<br/>真實經歷、<br/>核心創意角度、<br/>情緒真實表達、<br/>把資料寫成<br/>對人的同理心"]
+  E --> E2["可放手讓<br/>AI 幫忙<br/>找證據佐證、<br/>找類比、<br/>按角度擴寫、<br/>補充學科背景、<br/>梳理邏輯結構"]
   E1 --> F{"缺少關鍵素材？"}
-  F -->|"是"| G["🙋 一次問完最多三個問題"]
-  G --> H["依回覆補素材，仍不編造第一人稱實測、購買、對話或情緒"]
+  F -->|"是"| G["🙋 一次問完<br/>最多三個問題"]
+  G --> H["依回覆補素材，<br/>仍不編造<br/>第一人稱實測、<br/>購買、對話<br/>或情緒"]
   H --> I
-  F -->|"否，或使用者要直接寫"| I["3️⃣ 選擇文章原型寫作<br/>五種原型見圖 19"]
-  I --> J["4️⃣ 依四層自檢與交付<br/>見圖 18"]
-  J --> K["📤 預設只交正文"]
+  F -->|"否，或使用者<br/>要直接寫"| I["3️⃣ 選擇文章<br/>原型寫作<br/>五種原型<br/>見圖 19"]
+  I --> J["4️⃣ 依四層<br/>自檢與交付<br/>見圖 18"]
+  J --> K["📤 預設只交<br/>正文"]
   classDef input fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A;
   classDef step fill:#FCE7F3,stroke:#DB2777,color:#831843;
   classDef decide fill:#FEF3C7,stroke:#D97706,color:#78350F;
@@ -721,20 +721,20 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  A["📝 初稿"] --> L1["第一層・事實和出處<br/>不編造第一人稱經歷、實測、購買、對話或感受；核對數字、日期、名稱、原話；原文引語、程式碼、網址、時間、比例與 Prompt 不為統一口氣改寫"]
+  A["📝 初稿"] --> L1["第一層・<br/>事實和出處<br/>不編造第一人稱<br/>經歷、實測、<br/>購買、對話<br/>或感受；<br/>核對數字、<br/>日期、名稱、<br/>原話；<br/>原文引語、<br/>程式碼、網址、<br/>時間、比例<br/>與 Prompt<br/>不為統一口氣<br/>改寫"]
   L1 --> Q1{"通過？"}
   Q1 -->|"否"| L1
-  Q1 -->|"是"| L2["第二層・風格<br/>口頭禪、開頭、節奏、結構、口語、照搬、密度；風格手法不設數量指標"]
+  Q1 -->|"是"| L2["第二層・風格<br/>口頭禪、開頭、<br/>節奏、結構、<br/>口語、照搬、<br/>密度；風格手法<br/>不設數量指標"]
   L2 --> Q2{"通過？"}
   Q2 -->|"否"| L2
-  Q2 -->|"是"| L3["第三層・內容<br/>觀點有例證、知識順手、升維自然、站到對面；依文章原型檢查材料，多案例依目的排序"]
+  Q2 -->|"是"| L3["第三層・內容<br/>觀點有例證、<br/>知識順手、<br/>升維自然、<br/>站到對面；<br/>依文章原型<br/>檢查材料，<br/>多案例依目的<br/>排序"]
   L3 --> Q3{"通過？"}
   Q3 -->|"否"| L3
-  Q3 -->|"是"| L4["第四層・活人感<br/>溫度、獨特、姿態、心流；找出 AI 味重的段落，用更口語、更私人、更不完美的方式重寫"]
-  L4 --> Q4{"讀完像活人寫的？"}
+  Q3 -->|"是"| L4["第四層・活人感<br/>溫度、獨特、<br/>姿態、心流；<br/>找出 AI 味重<br/>的段落，<br/>用更口語、<br/>更私人、<br/>更不完美的<br/>方式重寫"]
+  L4 --> Q4{"讀完像活人<br/>寫的？"}
   Q4 -->|"否"| L4
-  Q4 -->|"是"| K["📤 交付：預設只交正文"]
-  N["使用者要求時才附簡短修改說明；預設不附品質檢查報告"] -.-> K
+  Q4 -->|"是"| K["📤 交付：<br/>預設只交正文"]
+  N["使用者要求時<br/>才附簡短<br/>修改說明；<br/>預設不附<br/>品質檢查報告"] -.-> K
   classDef layer1 fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D;
   classDef layer2 fill:#FEF3C7,stroke:#D97706,color:#78350F;
   classDef layer3 fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A;
@@ -761,22 +761,22 @@ flowchart TD
 mindmap
   root((✍️ 五種文章原型))
     調查實驗型
-      核心是「我替你去做了這件事」
+      核心是「我替你去做了<br/>這件事」
       過程敘事與發現層層遞進
     產品體驗型
       核心是「跟我一起玩」
       場景演示與真實感受
     現象解讀型
-      核心是「你注意到了嗎？背後是什麼？」
-      觀察 → 好奇 → 研究 → 哲學升維
+      核心是「你注意到了嗎？<br/>背後是什麼？」
+      觀察 → 好奇 →<br/>研究 → 哲學升維
     工具推薦型
-      核心是「我發現了一個好東西」
-      個人故事鋪墊 → 工具展示 → 效果驚豔
+      核心是「我發現了<br/>一個好東西」
+      個人故事鋪墊 →<br/>工具展示 →<br/>效果驚豔
     方法論分享型
-      核心是「我把壓箱底的東西掏給你了」
+      核心是「我把壓箱底的<br/>東西掏給你了」
       每節給可執行行動建議
-      坦誠學習成本、時間曲線與常見失敗點
-      開頭謙遜鋪墊，結尾回扣所有行動點並昇華
+      坦誠學習成本、時間曲線<br/>與常見失敗點
+      開頭謙遜鋪墊，<br/>結尾回扣所有行動點<br/>並昇華
 ```
 
 **圖說**：同一個題材可以寫成不同原型，重點是選對讀者期待與材料結構。`SKILL.md` 列出五種原型，本圖以它為準；`references/content_methodology.md` 只列其中四種，沒有「方法論分享型」。
