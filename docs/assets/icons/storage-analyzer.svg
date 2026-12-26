@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-labelledby="sa-title sa-desc">
+  <title id="sa-title">storage-analyzer：清理磁碟</title>
+  <desc id="sa-desc">翠綠色圓角方形圖示，硬碟、三色狀態燈與放大鏡，代表唯讀掃描磁碟並以綠黃紅三色分級。</desc>
+  <defs>
+    <linearGradient id="sa-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10B981"/>
+      <stop offset="1" stop-color="#0F766E"/>
+    </linearGradient>
+  </defs>
+  <rect width="96" height="96" rx="24" fill="url(#sa-bg)"/>
+  <rect x="1" y="1" width="94" height="94" rx="23" fill="none" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="2"/>
+  <circle cx="18" cy="18" r="22" fill="#FFFFFF" fill-opacity="0.08"/>
+  <rect x="14" y="24" width="54" height="46" rx="10" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="3.2"/>
+  <circle cx="34" cy="46" r="11" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-width="3"/>
+  <circle cx="34" cy="46" r="3" fill="#FFFFFF"/>
+  <circle cx="53" cy="38" r="2.6" fill="#86EFAC"/>
+  <circle cx="53" cy="46" r="2.6" fill="#FDE047"/>
+  <circle cx="53" cy="54" r="2.6" fill="#FCA5A5"/>
+  <circle cx="67" cy="64" r="11" fill="#0B5F58" stroke="#FFFFFF" stroke-width="3.4"/>
+  <circle cx="67" cy="64" r="6.5" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="2"/>
+  <path d="M75 72 L84 81" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+</svg>

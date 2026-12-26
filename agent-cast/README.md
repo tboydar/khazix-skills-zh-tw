@@ -1,6 +1,10 @@
 # agent-cast
 
+<img src="../docs/assets/icons/agent-cast.svg" width="72" height="72" alt="agent-cast 圖示">
+
 讓你目前使用的 AI 程式設計助手，隨時呼叫電腦上安裝的其他 AI 一起合作：各自獨立提出方案、幫忙挑毛病、接手一塊工作去寫，或是在改完程式碼後幫忙審查一遍。
+
+更多跨 Skill 的流程圖與圖說，請見 [視覺化圖解](../docs/visual-guide.md)。
 
 你只要像平常一樣開口就好。要找誰、怎麼交辦、結果回來後怎麼核對，主助手都會自行處理。
 
@@ -79,6 +83,54 @@ mkdir -p ~/.gemini/config/skills && ln -sfn ~/.agents/skills/agent-cast ~/.gemin
 - **透過 ACP 協定串接**（內建輕量用戶端）：Gemini CLI、Grok Build（原 Cursor）、OpenCode、Hermes Agent、pi（需另裝 `pi-acp`）、DeepSeek Harness、CodeBuddy、Qwen Code、Kimi Code、MiniMax Code
 
 目前已在 macOS 上完整實測全部 15 個工具；Windows 與 Linux 也做了跨平台調校，並通過三個平台的自動化測試（Windows 11 實機驗證過掃描、啟動與逾時清理；各工具在真實帳號下的呼叫結果歡迎回報。Windows 若沒有 `python3`，助手會自動改用 `python` 或 `py -3`）。
+
+## 圖解
+
+### 圖 A1｜五種場景怎麼選
+
+```mermaid
+flowchart LR
+    Q{"想請其他模型做什麼？"}
+    Q -->|"還沒想到做法"| P["📋 plan・提方案<br/>各自獨立提出，不偷看目前方案"]
+    Q -->|"方案已寫好，想先找漏洞"| C["🔍 check・看方案<br/>唯讀、最多兩輪，列出事實出入與風險"]
+    Q -->|"有可獨立交辦的工作"| W["🛠 work・交辦工作<br/>在乾淨的獨立副本寫入，驗收後再合併"]
+    Q -->|"剛改完，想先審再交出去"| R["🧪 review・審改動<br/>帶入未提交改動與新檔，只看不改"]
+    Q -->|"卡關、報錯或想聽意見"| A["💬 ask・隨便問<br/>開放式問答，不預設執行"]
+    P --> N["🤖 主助手回到程式碼核對後定案"]
+    C --> N
+    W --> N
+    R --> N
+    A --> N
+    classDef decision fill:#FEF3C7,stroke:#D97706,color:#78350F;
+    classDef scene fill:#EDE9FE,stroke:#7C3AED,color:#4C1D95;
+    classDef host fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E;
+    class Q decision;
+    class P,C,W,R,A scene;
+    class N host;
+```
+
+**圖說**：五種場景的差別在於能不能寫入、是否自動帶入未提交改動，以及預設限制幾輪。無論哪一種，對方回傳的內容都只是線索，主助手會回到程式碼核對後才定案；`work` 的改動則要等主助手驗收通過才合併與提交。
+
+### 圖 A2｜一次多模型協作的流程
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as 👤 你
+    participant M as 🤖 主助手
+    participant C as 🐍 agent-cast
+    participant O as 🧠 其他 AI 工具
+    U->>M: 讓 Gemini 也看看我的方案
+    M->>C: 指定場景、對象目錄與任務
+    C->>O: 送出任務與場景提示詞
+    O-->>C: 回傳方案、風險或改動結果
+    C-->>M: 附上回答與工作階段資訊
+    M->>M: 回到程式碼與目錄逐條核對
+    M-->>U: 說明哪些採用、哪些不採用與理由
+    Note over C,O: 子助手不再往下轉派；唯讀場景靠提示詞與前後目錄快照核對，不是系統層硬隔離。
+```
+
+**圖說**：你只需要用日常說話的方式提出需求，主助手會挑選場景、呼叫已安裝且已登入的工具，並在結果回來後逐條核對。若只是請對方看方案或審查，主助手會先回報核對結論與建議，不會擅自修改檔案。
 
 ## 機制與限制（技術說明）
 

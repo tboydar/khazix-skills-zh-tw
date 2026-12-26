@@ -6,6 +6,8 @@
 
 #### 把卡茲克開源的 AI Skill 整理成台灣使用者讀得順、用得上的 zh-TW 版本
 
+<img src="./docs/assets/khazix-hero.svg" alt="Khazix Skills 台灣正體中文版：六個 MIT 授權的 Agent Skill" width="100%">
+
 [![License](https://img.shields.io/badge/License-MIT-3B82F6?style=for-the-badge)](./LICENSE)
 [![Skills](https://img.shields.io/badge/Skills-6-10B981?style=for-the-badge)](#-skills)
 [![Language](https://img.shields.io/badge/Language-zh--TW%20%2F%20%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87-0EA5E9?style=for-the-badge)](#-本地化說明)
@@ -35,6 +37,104 @@
 | ✍️ [**khazix-writer（卡茲克寫作）**](#-khazix-writer卡茲克寫作) | 安裝之後，Agent 會用卡茲克的口吻和節奏撰寫長文 | [上游微信公眾號文章](https://mp.weixin.qq.com/s/AtxGrii_K-nzkwUM9SNhEg) |
 
 > 講解連結是上游作者的微信公眾號原文（簡體中文）；本儲存庫的說明與 Skill 內容已轉成台灣正體中文。
+
+---
+
+## 🗺 視覺化導覽
+
+完整的 **20 張 Mermaid 圖解、圖說與數據圖表**，以及原創 SVG 圖示的說明，請見 **[視覺化圖解 docs/visual-guide.md](./docs/visual-guide.md)**。以下是六個 Skill 的圖示與三張精選圖解。
+
+<table>
+<tr>
+<td align="center" width="33%"><a href="./docs/visual-guide.md#agent-cast"><img src="./docs/assets/icons/agent-cast.svg" width="64" height="64" alt="agent-cast 圖示"></a><br><a href="./agent-cast/README.md"><b>agent-cast</b></a><br><sub>多模型協作</sub></td>
+<td align="center" width="33%"><a href="./docs/visual-guide.md#leader"><img src="./docs/assets/icons/leader.svg" width="64" height="64" alt="leader 圖示"></a><br><a href="./leader/SKILL.md"><b>leader</b></a><br><sub>目標設定</sub></td>
+<td align="center" width="33%"><a href="./docs/visual-guide.md#storage-analyzer"><img src="./docs/assets/icons/storage-analyzer.svg" width="64" height="64" alt="storage-analyzer 圖示"></a><br><a href="./storage-analyzer/SKILL.md"><b>storage-analyzer</b></a><br><sub>清理磁碟</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="./docs/visual-guide.md#neat-freak"><img src="./docs/assets/icons/neat-freak.svg" width="64" height="64" alt="neat-freak 圖示"></a><br><a href="./neat-freak/SKILL.md"><b>neat-freak</b></a><br><sub>知識收尾</sub></td>
+<td align="center" width="33%"><a href="./docs/visual-guide.md#hv-analysis"><img src="./docs/assets/icons/hv-analysis.svg" width="64" height="64" alt="hv-analysis 圖示"></a><br><a href="./hv-analysis/SKILL.md"><b>hv-analysis</b></a><br><sub>橫縱研究</sub></td>
+<td align="center" width="33%"><a href="./docs/visual-guide.md#khazix-writer"><img src="./docs/assets/icons/khazix-writer.svg" width="64" height="64" alt="khazix-writer 圖示"></a><br><a href="./khazix-writer/SKILL.md"><b>khazix-writer</b></a><br><sub>長文寫作</sub></td>
+</tr>
+</table>
+
+### 圖 R1｜六個 Skill 的能力地圖
+
+```mermaid
+flowchart TB
+  subgraph Think ["🧠 想清楚再動手"]
+    direction LR
+    L["🧭 leader<br/>把一句話拆成可驗收的任務書"]
+    H["🔭 hv-analysis<br/>縱向歷史 × 橫向競爭地圖"]
+  end
+  subgraph Make ["🛠️ 產出與協作"]
+    direction LR
+    A["🎭 agent-cast<br/>請其他模型出主意、審查或接手"]
+    W["✍️ khazix-writer<br/>用卡茲克的口吻寫長文"]
+  end
+  subgraph Care ["🧹 照顧專案與環境"]
+    direction LR
+    S["💽 storage-analyzer<br/>三色分級，找出能釋放的空間"]
+    N["🧹 neat-freak<br/>同步文件、規則與記憶"]
+  end
+  L -.->|"交辦任務"| A
+  A -.->|"驗收後同步知識"| N
+  H -.->|"查證素材"| W
+  classDef think fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E;
+  classDef make fill:#EDE9FE,stroke:#7C3AED,color:#4C1D95;
+  classDef care fill:#CCFBF1,stroke:#0D9488,color:#134E4A;
+  class L,H think;
+  class A,W make;
+  class S,N care;
+  style Think fill:#F0F9FF,stroke:#7DD3FC,color:#075985
+  style Make fill:#FAF5FF,stroke:#C4B5FD,color:#4C1D95
+  style Care fill:#F0FDFA,stroke:#5EEAD4,color:#115E59
+```
+
+**圖說**：六個 Skill 可依主要作用分成「想清楚」、「產出與協作」及「照顧專案與環境」三組。虛線只是常見的串接例子：`leader` 的任務書可交給 `agent-cast` 執行，驗收後用 `neat-freak` 收尾；`hv-analysis` 查證過的素材也能拿來寫作。這是概念分工，不是強制順序，每個 Skill 都能獨立使用。
+
+### 圖 R2｜我現在該用哪一個 Skill？
+
+```mermaid
+flowchart LR
+  Q{"今天想完成什麼？"}
+  Q -->|"想法模糊，不知道怎麼交代"| L["🧭 leader<br/>先寫出目標、約束與完成條件"]
+  Q -->|"想了解一個產品、公司、概念或人物"| H["🔭 hv-analysis<br/>查證後產出橫縱分析報告"]
+  Q -->|"想請另一個模型出主意、審查或接手"| A["🎭 agent-cast<br/>提方案、看方案、交辦、審改動或問問"]
+  Q -->|"想把題材寫成長文"| W["✍️ khazix-writer<br/>先檢查 HKR 選題與素材"]
+  Q -->|"電腦空間不夠，想先看什麼佔位"| S["💽 storage-analyzer<br/>唯讀掃描，再決定要不要清理"]
+  Q -->|"剛改完，想同步文件、規則或記憶"| N["🧹 neat-freak<br/>核對實際變更與知識是否一致"]
+  Q -->|"只是想安裝"| I["📦 看下方的安裝方式<br/>或視覺指南的安裝路線圖"]
+  classDef decision fill:#FEF3C7,stroke:#D97706,color:#78350F;
+  classDef skill fill:#EDE9FE,stroke:#7C3AED,color:#4C1D95;
+  classDef plain fill:#F1F5F9,stroke:#64748B,color:#0F172A;
+  class Q decision;
+  class L,H,A,W,S,N skill;
+  class I plain;
+```
+
+**圖說**：從你手上想完成的事出發，選一個最接近的入口。它們也能接力：例如先請 `leader` 釐清目標，再叫 `agent-cast` 請另一個模型審查或交辦，改完後用 `neat-freak` 同步知識。
+
+### 圖 R3｜安裝與第一次使用
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor U as 👤 你
+  participant A as 🤖 AI 助手
+  participant G as 🐙 GitHub 儲存庫
+  participant D as 📁 本機 Skill 目錄
+  U->>A: 用 GitHub 連結幫我安裝某個 Skill
+  A->>G: 讀取指定的完整 Skill 資料夾
+  G-->>A: SKILL.md、scripts、references 等配套檔
+  A->>D: 放進 Claude Code 或 Agent Skills 目錄
+  A-->>U: 回報已安裝完成，必要時重新載入
+  U->>A: 開新對話，用自然語言或 /指令 提出需求
+  A->>D: 載入 SKILL.md 與配套檔
+  A-->>U: 執行任務並產出結果
+  Note over U,D: 外掛與手動擇一；一定要放整個資料夾，不能只複製 SKILL.md。
+```
+
+**圖說**：口說安裝最省事；若想一次裝好六個並跟著版本更新，Claude Code 與 Codex 也提供外掛安裝。無論哪種方式，都要保留完整資料夾。各工具的目錄與更新指令見下方[安裝方式](#-安裝方式)，或[視覺指南的安裝路線圖](./docs/visual-guide.md#overview)。
 
 ---
 
@@ -366,6 +466,7 @@ storage analysis
 - 六個 Skill 都在本儲存庫直接維護。`tests/evals/neat-freak/fixtures/` 裡的目錄是評測用的模擬專案，不會跟著 Skill 安裝，也不是什麼待清理的公司儲存庫。
 - [human-writing](https://github.com/KKKKhazix/human-writing) 是上游作者另外維護的通用中文寫作 Skill，和這裡的 `khazix-writer/`（個人寫作風格）定位不同，兩邊不是鏡像。
 - `.claude-plugin/marketplace.json` 負責把這六個 Skill 打包成一個外掛；具體的狀態流轉和本機寫入入口記在 [STATES.md](STATES.md)。
+- **視覺化文件**：完整 Mermaid 圖解、圖說、數據圖表與原創 SVG 圖示在 [docs/visual-guide.md](docs/visual-guide.md)；`agent-cast` 的場景與協作流程圖另見 [agent-cast/README.md](agent-cast/README.md)。圖示與橫幅為本儲存庫原創，沒有外部圖片依賴。
 - 改動請走 PR，由 [Validate skills](.github/workflows/validate.yml) 在 Ubuntu、macOS、Windows 三端執行測試和套件驗證。只改文件不會更動版本；實際安裝內容變更時才發布新版本。
 
 ---

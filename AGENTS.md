@@ -40,6 +40,14 @@ bash -n neat-freak/scripts/audit-inventory.sh
 
 Windows 若沒有 Bash，`test_inventory.py` 會略過；CI 會在 Ubuntu、macOS、Windows 三端執行完整驗證。
 
+## 視覺化文件與圖示
+
+- 完整圖解集在 `docs/visual-guide.md`；原創主視覺與六個 Skill 圖示在 `docs/assets/`。新增或修改圖表時，同步確認 `README.md`、`STATES.md`、`agent-cast/README.md` 的入口連結仍可用。
+- 每張 Mermaid 圖要有圖號、標題與圖說，內容依實際文件、場景設定或程式碼行為繪製；不可捏造統計或把推測寫成既定行為。篇幅圓餅圖等數據圖表要註明統計日期、範圍與計算方式。
+- Mermaid 以 GitHub 原生支援的穩定語法為主，避免 beta 語法；圖示與橫幅使用原創 SVG，不引用外部圖片或字型資源，並保留 `<title>` 或無障礙標籤。
+- 修改圖表後，以 `@mermaid-js/mermaid-cli@11`（`mmdc`）搭配本機 Chrome 實際渲染所有 Mermaid 區塊，確認沒有語法錯誤；再執行下方完整驗證指令。渲染工具只裝在暫存目錄，不要把 `node_modules` 或截圖提交進儲存庫。
+- `agent-cast/` 內的圖表仍受 `tests/lint_agent_cast.py` 檢查：Mermaid 區塊不要出現 Markdown 連結語法、未登記的 `--旗標` 或金鑰樣式字串。`neat-freak/` 內文件另受字數與禁用字檢查，跨 Skill 的長篇圖解放 `docs/` 即可。
+
 ## 金鑰與環境安全
 
 - 不得提交任何 API 金鑰、MCP 設定、`.env` 或個人環境資訊。術語查證工具的設定只留在本機，不進儲存庫。

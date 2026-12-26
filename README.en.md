@@ -1,8 +1,10 @@
 # Khazix Skills — Traditional Chinese (Taiwan) Localization
 
+<img src="./docs/assets/khazix-hero.svg" alt="Khazix Skills 台灣正體中文版：六個 MIT 授權的 Agent Skill" width="100%">
+
 This repository is an unofficial **zh-TW (Traditional Chinese, Taiwan)** localization of [KKKKhazix/khazix-skills](https://github.com/KKKKhazix/khazix-skills), based on upstream commit `ccc441b85914c02d72455ab00bbe0e79b755dcb3`.
 
-The primary documentation is written in Traditional Chinese. See [README.md](./README.md) for the full description and installation instructions.
+The primary documentation is written in Traditional Chinese. See [README.md](./README.md) for the full description and installation instructions. For Mermaid diagrams, charts, captions, and the original SVG icons, see the [visual guide](./docs/visual-guide.md) (written in Traditional Chinese).
 
 ## Included skills
 

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-labelledby="ld-title ld-desc">
+  <title id="ld-title">leader：目標設定</title>
+  <desc id="ld-desc">天藍色圓角方形圖示，白色羅盤與橘色指針，代表把模糊想法校準成清楚且可執行的目標。</desc>
+  <defs>
+    <linearGradient id="ld-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0EA5E9"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect width="96" height="96" rx="24" fill="url(#ld-bg)"/>
+  <rect x="1" y="1" width="94" height="94" rx="23" fill="none" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="2"/>
+  <circle cx="76" cy="18" r="24" fill="#FFFFFF" fill-opacity="0.08"/>
+  <circle cx="48" cy="48" r="28" fill="#FFFFFF" fill-opacity="0.10" stroke="#FFFFFF" stroke-width="3.4"/>
+  <g stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" opacity="0.9">
+    <path d="M48 20 L48 26"/>
+    <path d="M48 70 L48 76"/>
+    <path d="M20 48 L26 48"/>
+    <path d="M70 48 L76 48"/>
+  </g>
+  <g stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round">
+    <path d="M28 28 L32.5 32.5"/>
+    <path d="M63.5 63.5 L68 68"/>
+    <path d="M68 28 L63.5 32.5"/>
+    <path d="M32.5 63.5 L28 68"/>
+  </g>
+  <path d="M48 24 L56 48 L40 48 Z" fill="#FDBA74" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M40 48 L56 48 L48 72 Z" fill="#FFFFFF" fill-opacity="0.9" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="48" cy="48" r="3.2" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2"/>
+</svg>

@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-labelledby="h-title h-desc">
+  <title id="h-title">Khazix Skills 台灣正體中文版</title>
+  <desc id="h-desc">深藍色橫幅。左側寫著 Khazix Skills、六個 MIT 授權的 Agent Skill 與台灣正體中文標語；右側六張卡片依序列出 agent-cast、leader、storage-analyzer、neat-freak、hv-analysis、khazix-writer。</desc>
+  <defs>
+    <linearGradient id="h-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1120"/>
+      <stop offset="0.55" stop-color="#101C2E"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+    <radialGradient id="h-glow1" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#6366F1" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="h-glow2" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#14B8A6" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#14B8A6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="h-dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#94A3B8" fill-opacity="0.2"/>
+    </pattern>
+    <clipPath id="h-clip">
+      <rect width="1200" height="380" rx="28"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#h-clip)">
+    <rect width="1200" height="380" fill="url(#h-bg)"/>
+    <rect width="1200" height="380" fill="url(#h-dots)" opacity="0.55"/>
+    <circle cx="980" cy="0" r="310" fill="url(#h-glow1)"/>
+    <circle cx="80" cy="380" r="290" fill="url(#h-glow2)"/>
+    <path d="M0 338 C200 292 380 362 610 326 C830 292 1010 344 1200 300 L1200 380 L0 380 Z" fill="#0F172A" fill-opacity="0.55"/>
+  </g>
+  <rect x="1" y="1" width="1198" height="378" rx="27" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="2"/>
+
+  <g font-family="'Noto Sans TC','Microsoft JhengHei','PingFang TC','Segoe UI',sans-serif">
+    <text x="64" y="79" fill="#5EEAD4" font-size="15" font-weight="700" letter-spacing="2.2">OPEN-SOURCE AI SKILLS · 台灣正體中文版</text>
+    <text x="62" y="157" fill="#F8FAFC" font-size="74" font-weight="800" letter-spacing="-1">Khazix Skills</text>
+    <text x="64" y="205" fill="#CBD5E1" font-size="22">六個 MIT 授權的 Agent Skill，</text>
+    <text x="64" y="237" fill="#CBD5E1" font-size="22">用台灣正體中文與在地用語重新整理。</text>
+
+    <g font-size="15" font-weight="600">
+      <rect x="64" y="272" width="122" height="38" rx="19" fill="#0F766E" fill-opacity="0.6" stroke="#2DD4BF" stroke-opacity="0.55"/>
+      <text x="125" y="297" text-anchor="middle" fill="#99F6E4">6 個 Skill</text>
+      <rect x="198" y="272" width="114" height="38" rx="19" fill="#312E81" fill-opacity="0.7" stroke="#818CF8" stroke-opacity="0.55"/>
+      <text x="255" y="297" text-anchor="middle" fill="#C7D2FE">MIT 授權</text>
+      <rect x="324" y="272" width="176" height="38" rx="19" fill="#7C2D12" fill-opacity="0.65" stroke="#FB923C" stroke-opacity="0.55"/>
+      <text x="412" y="297" text-anchor="middle" fill="#FED7AA">zh-TW 台灣用語</text>
+    </g>
+    <text x="64" y="346" fill="#94A3B8" font-size="13.5">非官方本地化版本 · 基於 KKKKhazix/khazix-skills（MIT）</text>
+
+    <!-- agent-cast -->
+    <g>
+      <rect x="654" y="55" width="232" height="82" rx="18" fill="#FFFFFF" fill-opacity="0.055" stroke="#FFFFFF" stroke-opacity="0.13"/>
+      <rect x="670" y="74" width="44" height="44" rx="13" fill="#6366F1"/>
+      <g stroke="#FFFFFF" stroke-linecap="round" fill="none">
+        <path d="M692 88 L684 102 M692 88 L700 102 M688 102 L696 102" stroke-width="2" stroke-opacity="0.78"/>
+      </g>
+      <g fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-width="2">
+        <circle cx="692" cy="88" r="4.4"/>
+        <circle cx="684" cy="102" r="3.8"/>
+        <circle cx="700" cy="102" r="3.8"/>
+      </g>
+      <text x="728" y="92" fill="#F1F5F9" font-size="16" font-weight="700">agent-cast</text>
+      <text x="728" y="113" fill="#94A3B8" font-size="13">多模型協作</text>
+    </g>
+
+    <!-- leader -->
+    <g>
+      <rect x="900" y="55" width="232" height="82" rx="18" fill="#FFFFFF" fill-opacity="0.055" stroke="#FFFFFF" stroke-opacity="0.13"/>
+      <rect x="916" y="74" width="44" height="44" rx="13" fill="#0EA5E9"/>
+      <circle cx="938" cy="96" r="11" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFFFFF" stroke-width="2"/>
+      <path d="M938 86 L941.5 96 L934.5 96 Z" fill="#FDBA74"/>
+      <path d="M934.5 96 L941.5 96 L938 106 Z" fill="#FFFFFF" fill-opacity="0.9"/>
+      <circle cx="938" cy="96" r="1.7" fill="#0369A1"/>
+      <text x="974" y="92" fill="#F1F5F9" font-size="16" font-weight="700">leader</text>
+      <text x="974" y="113" fill="#94A3B8" font-size="13">目標設定</text>
+    </g>
+
+    <!-- storage-analyzer -->
+    <g>
+      <rect x="654" y="149" width="232" height="82" rx="18" fill="#FFFFFF" fill-opacity="0.055" stroke="#FFFFFF" stroke-opacity="0.13"/>
+      <rect x="670" y="168" width="44" height="44" rx="13" fill="#10B981"/>
+      <g fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="1.9">
+        <rect x="681" y="178" width="22" height="5.2" rx="2.6"/>
+        <rect x="681" y="186" width="22" height="5.2" rx="2.6"/>
+        <rect x="681" y="194" width="22" height="5.2" rx="2.6"/>
+      </g>
+      <circle cx="700" cy="194" r="5" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.9"/>
+      <path d="M703.5 197.5 L708 202" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+      <text x="728" y="186" fill="#F1F5F9" font-size="16" font-weight="700">storage-analyzer</text>
+      <text x="728" y="207" fill="#94A3B8" font-size="13">清理磁碟</text>
+    </g>
+
+    <!-- neat-freak -->
+    <g>
+      <rect x="900" y="149" width="232" height="82" rx="18" fill="#FFFFFF" fill-opacity="0.055" stroke="#FFFFFF" stroke-opacity="0.13"/>
+      <rect x="916" y="168" width="44" height="44" rx="13" fill="#F59E0B"/>
+      <path d="M928 191 L935 198 L949 182" fill="none" stroke="#FFFFFF" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M927 176 Q928 180 932 181 Q928 182 927 186 Q926 182 922 181 Q926 180 927 176 Z" fill="#FDE68A"/>
+      <text x="974" y="186" fill="#F1F5F9" font-size="16" font-weight="700">neat-freak</text>
+      <text x="974" y="207" fill="#94A3B8" font-size="13">知識收尾</text>
+    </g>
+
+    <!-- hv-analysis -->
+    <g>
+      <rect x="654" y="243" width="232" height="82" rx="18" fill="#FFFFFF" fill-opacity="0.055" stroke="#FFFFFF" stroke-opacity="0.13"/>
+      <rect x="670" y="262" width="44" height="44" rx="13" fill="#A855F7"/>
+      <g fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M692 295 L692 274 M681 284 L703 284"/>
+        <path d="M688 278 L692 274 L696 278 M699 280 L703 284 L699 288"/>
+      </g>
+      <path d="M692 278 L698 284 L692 290 L686 284 Z" fill="#FDE68A" stroke="#701A75" stroke-width="1.2"/>
+      <text x="728" y="280" fill="#F1F5F9" font-size="16" font-weight="700">hv-analysis</text>
+      <text x="728" y="301" fill="#94A3B8" font-size="13">橫縱研究</text>
+    </g>
+
+    <!-- khazix-writer -->
+    <g>
+      <rect x="900" y="243" width="232" height="82" rx="18" fill="#FFFFFF" fill-opacity="0.055" stroke="#FFFFFF" stroke-opacity="0.13"/>
+      <rect x="916" y="262" width="44" height="44" rx="13" fill="#F43F5E"/>
+      <path d="M934 271 L948 284 L923 296 Z" fill="#FFFFFF" fill-opacity="0.94"/>
+      <path d="M942 278 L923 296" fill="none" stroke="#9F1239" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="935.5" cy="286.5" r="1.8" fill="#9F1239"/>
+      <path d="M923 297 Q930 303 949 298" fill="none" stroke="#FDE68A" stroke-width="2" stroke-linecap="round"/>
+      <text x="974" y="280" fill="#F1F5F9" font-size="16" font-weight="700">khazix-writer</text>
+      <text x="974" y="301" fill="#94A3B8" font-size="13">長文寫作</text>
+    </g>
+  </g>
+</svg>

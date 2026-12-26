@@ -12,9 +12,53 @@
 
 `35bd05b`（#74）的批次驗證、工作樹保護與已不存在路徑處理保留；#80 重現並修正了「第一條成功、第二條失敗，重試仍提交第一條」的頁面錯誤，沒有證據顯示它曾造成實際誤刪。
 
+### 圖 S1｜一次清理請求的狀態流轉
+
+```mermaid
+stateDiagram-v2
+    state "待確認" as Pending
+    state "處理中" as Running
+    state "完成" as Done
+    state "部分完成" as Partial
+    state "結果未確認" as Unknown
+    [*] --> Pending
+    Pending --> Running: 使用者確認，請求通過整批驗證
+    Running --> Done: 全部項目完成並收到 done
+    Running --> Partial: 伺服器回報失敗，保留已完成項目
+    Running --> Unknown: 網路斷線或未收到 done
+    Partial --> Running: 再次確認後只送未完成項目
+    Unknown --> Pending: 重新掃描確認磁碟事實
+    Done --> [*]
+```
+
+**圖說**：只有本機 `server.py` 能讓頁面請求操作；靜態 HTML 停在唯讀報告，不進入這張狀態圖。整批驗證未通過時不會呼叫任何檔案操作，頁面恢復按鈕並保留全部剩餘路徑。只要部分項目成功，`done` 就必須保留，已完成項目從後續請求移除，未完成項目可再次確認後重試；處理程序重啟不會從舊頁面自動續刪，未收到 `done` 時也不宣稱已刪除。
+
 ## agent-cast 本機設定與執行狀態
 
 `agent-cast/cast.py` 在使用者層級目錄 `~/.config/agent-cast/`（可用 `AGENT_CAST_CONFIG` 覆寫）讀寫兩份狀態檔：`config.json` 儲存本機掃描到的成員啟動指令、試用／使用結果與場景偏好（不存金鑰，金鑰只透過使用者自行管理的 `--env-file` 路徑引用）；`state.json` 儲存工作階段輪數與失敗冷卻時間。兩者統一透過 `.cast.lock` 檔案鎖加暫存檔原子置換寫入，避免多路並行呼叫互相覆蓋。被派出的子處理程序會帶 `AGENT_CAST_ACTIVE=1` 防止遞迴巢狀；唯讀場景透過前後目錄快照核對檔案是否被更動，但不提供系統層級的硬隔離。
+
+### 圖 S2｜設定與狀態的原子寫入
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as 🐍 cast.py
+    participant L as 🔒 .cast.lock
+    participant D as ⚙️ 本機設定與狀態
+    participant T as 📝 暫存檔
+    participant S as 🤖 子處理程序
+    C->>L: 取得檔案鎖
+    C->>D: 讀取 config.json 或 state.json
+    D-->>C: 成員設定、試用結果、輪數與冷卻資料
+    C->>T: 寫入更新後的內容
+    C->>D: 以暫存檔原子置換正式檔
+    C->>L: 釋放檔案鎖
+    C->>S: 啟動工具並帶 AGENT_CAST_ACTIVE=1
+    S-->>C: 回傳結果；子程序不可再往下轉派
+    Note over C,D: config.json 不存金鑰，只記 --env-file 路徑；唯讀場景另以前後目錄快照核對
+```
+
+**圖說**：多路並行呼叫共用 `.cast.lock`，修改期間先寫暫存檔再原子置換，避免 `config.json` 與 `state.json` 互相覆蓋。子處理程序帶著 `AGENT_CAST_ACTIVE=1` 執行，不會再往下轉派；唯讀場景的目錄快照核對只是事後檢查，不是系統層級的硬隔離。
 
 ## 沒有持久業務狀態的部分
 
