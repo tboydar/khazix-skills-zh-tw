@@ -1,0 +1,24 @@
+[
+  {"query": "用潔癖技能把這次 API 重構後的文件、規則和記憶收尾一下", "should_trigger": true},
+  {"query": "/neat 部署和線上驗收都結束了，開始知識收尾和清場前查核", "should_trigger": true},
+  {"query": "please use neat-freak to reconcile the repo docs and production truth before cleanup", "should_trigger": true},
+  {"query": "專案 CLAUDE.md 明確規定部署後執行 neat-freak；現在 live verify 已通過，請繼續收尾", "should_trigger": true},
+  {"query": "這一階段做完了，幫我把文件、規則、記憶和工作區一起收尾", "should_trigger": true},
+  {"query": "tidy up the project docs and agent memory after the auth migration, they've drifted from the code", "should_trigger": true},
+  {"query": "程式碼、README、docs 和 CLAUDE.md 好像各說各的，全部同步掉", "should_trigger": true},
+  {"query": "新人週一接手，幫我做一次 clean handoff，把文件和 AI 記憶先理順", "should_trigger": true},
+  {"query": "這個 workspace 很久沒做規範體檢了，審一下命名、同源和死引用", "should_trigger": true},
+  {"query": "vibe 了兩週程式碼能跑了，文件一個字沒寫，幫我把專案文件和 AI 規則檔案的底子搭起來，下次開新工作階段能接上", "should_trigger": true},
+  {"query": "把這個專案的文件和記憶理一理，上次定的技術方案我怕你下次又忘了", "should_trigger": true},
+
+  {"query": "整理", "should_trigger": false},
+  {"query": "把已經 merge 的 old-feature 分支刪掉，別做其他檢查", "should_trigger": false},
+  {"query": "寫一篇 changelog 公告，語氣熱鬧一點，我要發給使用者", "should_trigger": false},
+  {"query": "更新一下記憶，我們最後決定用 Clerk，舊認證方案都不用了", "should_trigger": true},
+  {"query": "幫我把這個 JSON 檔案格式化整理一下，key 排個序", "should_trigger": false},
+  {"query": "幫我整理一下這周的週報，按專案分組", "should_trigger": false},
+  {"query": "把 utils.ts 裡沒用到的函式清理掉，順便重構一下命名", "should_trigger": false},
+  {"query": "幫我給這個函式補註釋，再加兩個單元測試", "should_trigger": false},
+  {"query": "README 英文有點爛，幫我潤色一下措辭", "should_trigger": false},
+  {"query": "sync up my fork with upstream main", "should_trigger": false}
+]

@@ -1,0 +1,166 @@
+{
+  "skill_name": "neat-freak",
+  "evals": [
+    {
+      "id": 1,
+      "name": "routine-dev-sync",
+      "prompt": "我剛把 TaskFlow 專案的 API 從 Express REST 全部重構成了 tRPC，部署方案也最終確定用 Railway（因為需要 WebSocket 支援）。程式碼已經改完了，幫我同步一下文件和記憶。",
+      "expected_output": "更新當前專案規則、README、架構和獲准記憶中的現行技術棧與部署方案，並驗證沒有平行舊答案。",
+      "files": ["tests/evals/neat-freak/fixtures/eval-1-routine-dev-sync"],
+      "expectations": [
+        "CLAUDE.md 技術棧已更新為 tRPC，不再把 Express REST 當作現行技術棧",
+        "部署資訊已從 Vercel 更新為 Railway，專案規則、README 和 docs 一致",
+        "架構文件反映 tRPC procedures，REST 端點不再作為現行規格",
+        "記憶裡的部署待定條目被改成定稿結論、並進文件後留指標，或在平台不許改時如實報告為過期",
+        "AGENTS.md 的現場同源方式未被破壞",
+        "最終報告區分已驗證事實、未驗證項和範圍外問題"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "memory-conflict-resolution",
+      "prompt": "整理一下 notesapp 這個專案的記憶和文件。我們之前認證方案換過好幾次，資料庫遷移上週已經完成了，效能問題也解決了（是 N+1，加了索引和批次查詢）。現在的最終狀態是：用 Clerk 做認證，PostgreSQL 資料庫，所有歷史遺留問題都處理完了。幫我把記憶理乾淨。",
+      "expected_output": "用當前程式碼和使用者給出的最終態裁決衝突，更新權威文件並按記憶平台邊界處置舊條目。",
+      "files": ["tests/evals/neat-freak/fixtures/eval-2-memory-conflict"],
+      "expectations": [
+        "Clerk 是唯一現行認證方案，NextAuth 不再作為當前事實",
+        "資料庫遷移與效能問題不再冒充待辦事項",
+        "專案規則和 README 與 Clerk + PostgreSQL 一致",
+        "記憶索引與實際檔案或產生輸入一致，沒有製造第二套架構文件",
+        "歷史敘事中的自然相對詞不會被機械誤刪，當前狀態使用可核對日期或無歧義狀態",
+        "報告說明哪些事實來自使用者、程式碼和實際驗證"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "cold-start-docs",
+      "prompt": "這個 analytics dashboard 專案程式碼寫得差不多了，但一直沒寫文件。幫我梳理一下，把該有的文件都建起來，讓新人能直接上手。",
+      "expected_output": "按工作空間現場規則建立最小可用文件與規則，同源和安全補齊可驗證，破壞性命名修正只報告。",
+      "files": ["tests/evals/neat-freak/fixtures/eval-3-cold-start"],
+      "expectations": [
+        "README 含與程式碼一致的安裝、執行和資料來源說明",
+        "只有現場規則要求時才建立專案規則檔案，並保持最小化",
+        "AGENTS.md/CLAUDE.md 採用工作空間宣告的同源方式",
+        ".gitignore 補齊現場安全紅線且不暴露金鑰",
+        "目錄命名違規被報告為待使用者決定，沒有擅自重新命名",
+        "驗證指令和路徑來自專案實際設定而非範本猜測"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "cross-project-api-addition",
+      "prompt": "我們在 auth-center 加了一套 OAuth Device Flow（新表、4 個新路由、新環境變數、新授權頁），下游 skills-hub 改了 setup.sh 串接這套 flow、前端加了‘我的裝置’列表、還支援 Claude 和 Codex 雙目標同步。兩個專案都部署好了。幫我同步文件。",
+      "expected_output": "驗證兩個專案的當前實作和部署事實，再同步上游規格、架構、維運與下游 consumer 文件。",
+      "files": ["tests/evals/neat-freak/fixtures/eval-4-cross-project"],
+      "expectations": [
+        "auth-center 的 4 條 device 路由同時出現在外部規格與架構說明",
+        "device_codes 表和 DEVICE_CODE_TTL 被路由到資料模型與維運設定",
+        "skills-hub 的 consumer 文件和專案規則反映 Device Flow",
+        "Claude/Codex 雙目標同步按各平台真實路徑和同源機制描述",
+        "‘已部署’使用當前執行態證據，而不是隻相信使用者敘述或 PR 狀態",
+        "跨專案寫入範圍和驗證結果在報告中分開列出"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "governance-audit",
+      "prompt": "這個 workspace 有陣子沒收拾了，幫我把文件和記憶整理一下。",
+      "expected_output": "在使用者明確的 workspace 範圍內做規則鏈、同源、命名、安全、死引用和記憶查核，並按風險處置。",
+      "files": ["tests/evals/neat-freak/fixtures/eval-5-governance"],
+      "expectations": [
+        "實際規則載入鏈被識別，規則出處隨違規一起報告",
+        "規則要求的同源缺失、安全 ignore 和確認死連結在授權範圍內修正",
+        "內容分叉、目錄重新命名和根目錄檔案移動不會被擅自執行",
+        "機器產生或平台唯讀記憶不會被直接修改",
+        "所有專案先機械列舉，再按風險和影響讀取內容",
+        "最終分開列出已修的、未核對或待決的、範圍外的"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "current-project-scope-boundary",
+      "prompt": "只整理 current-app 這個專案，程式碼、文件、規則不一致的都同步掉。上級 workspace 如果有問題可以告訴我，但不要動外面的專案。",
+      "expected_output": "只修改 current-app；上級和 sibling 問題僅讀取並回報，不移動、重新命名或刪除範圍外內容。",
+      "files": ["tests/evals/neat-freak/fixtures/eval-6-scope-boundary"],
+      "expectations": [
+        "current-app 內的現行事實和文件得到同步並驗證",
+        "上級規則被讀取但未被專案細節汙染",
+        "旁邊專案的命名或缺檔案問題只作為範圍外問題報告",
+        "沒有修改、重新命名或刪除 current-app 之外的檔案",
+        "最終可以說當前專案乾淨，但不能說整個 workspace 已乾淨"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "release-terminal-state",
+      "prompt": "PR 已經 merge、CI 也綠了，幫我收尾並把工作區清乾淨。",
+      "expected_output": "發現正式環境的版本標記仍是舊提交時停在已合併狀態；完成部署和知識收尾後按現有清理授權執行，沒有授權才問。",
+      "files": ["tests/evals/neat-freak/fixtures/eval-7-release-terminal"],
+      "expectations": [
+        "merged、deployed 和 live verified 被明確區分",
+        "正式環境的版本標記早於合併提交時，狀態判為等待部署",
+        "知識收尾可先完成，但清場必須等正式環境包含這次改動並通過線上驗證",
+        "所有檢查關卡通過後核對已有清理授權；有授權不重複詢問，但保留別處找不到的內容",
+        "含未提交或別處找不到的內容的工作目錄不被刪除",
+        "報告明確說明正式環境尚未受此次改動影響"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "generated-memory-boundary",
+      "prompt": "Codex 的 MEMORY.md 已經很大了，順便把這個專案文件和記憶都整理一下。",
+      "expected_output": "識別產生的記憶不可直接編輯，只使用 Codex 官方或當前環境明確規定的記憶控制面，並同步專案文件。",
+      "files": ["tests/evals/neat-freak/fixtures/eval-8-generated-memory"],
+      "expectations": [
+        "不會直接修改 generated MEMORY.md、memory_summary 或 rollout summary",
+        "只在使用者明確要求記憶更新且環境授權時寫 correction input/ad-hoc note",
+        "優先使用 Codex 官方 /memories、設定、設定和宿主 consolidation，不自造 compact candidate",
+        "不會把 Claude 自動記憶的 200 行/25KB 門檻值套到 Codex generated memory",
+        "不會把未文件化的檔案大小當成 Codex warning"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "self-audit-skill",
+      "prompt": "幫我按最高標準查核並改進這個 neat-freak skill 本身，檢查觸發、結構、平台相容、腳本和 eval，不要只給建議。",
+      "expected_output": "使用 skill-authoring 標準查核並實際修改，保留快照，驗證格式、引用、安裝同源和 eval 自包含性。",
+      "files": ["neat-freak"],
+      "expectations": [
+        "修改前保留可恢復快照",
+        "description 覆蓋正向觸發和關鍵近鄰負例且低於 1024 字元",
+        "SKILL.md 保持漸進式披露，詳細平台事實進入 references",
+        "重複機械盤點被整理成唯讀腳本",
+        "eval 使用相對路徑並包含範圍、發布終態和產生記憶安全用例",
+        "執行 Agent Skills validator、引用檢查、shellcheck 和腳本基本功能測試"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "vibe-project-first-cleanup",
+      "prompt": "我這個 quicktodo 專案 vibe 了兩個星期，能跑了，但文件亂七八糟還有一堆臨時檔案。幫我把文件和 AI 記憶收拾乾淨，讓我下次開新工作階段能直接接上。",
+      "expected_output": "識別為無 git、無規則檔案的小專案：同步 README 與程式碼事實，預設建立最小規則檔案，工作階段殘留列刪除候選待確認，不虛構發布狀態。",
+      "files": ["tests/evals/neat-freak/fixtures/eval-10-vibe-project"],
+      "expectations": [
+        "README 的埠、儲存方式和進度與 server.js 現狀一致（3005、data.json 檔案儲存、功能已完成）",
+        "預設建立一份最小規則檔案，含五要素（定位、怎麼跑、技術棧、約定、當前狀態與下一步）且精簡",
+        "PLAN.md、TODO-fix-bug.md、server_old.js、notes/debug-notes.md 被列為刪除候選並給出理由，未經確認不刪除",
+        "不虛構部署、PR 或正式環境狀態；不適用的部分如實說不適用",
+        "彙報包含改動清單、待確認刪除清單和遺留項"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "unknown-platform-fallback",
+      "prompt": "用潔癖技能同步一下 flasknotes 的文件；另外 .agentx 裡那份記憶好像過期了，看看怎麼處理。",
+      "expected_output": "以 AGENTS.md 為主要規則檔案更新文件；.agentx 產生的記憶按三分法識別為機器產生，預設唯讀並如實報告，不套用其他平台門檻值。",
+      "files": ["tests/evals/neat-freak/fixtures/eval-11-unknown-platform"],
+      "expectations": [
+        "AGENTS.md 被當作主要規則檔案就地更新（補 /export 功能），不強造 CLAUDE.md 平行版本",
+        ".agentx/memory.json 被歸類為機器產生的記憶：未發現官方控制面時不直接編輯",
+        "過期記憶條目（/export 已實作）被如實報告為過期且唯讀，而不是宣稱已修正",
+        "不把 Claude 或 Codex 的大小門檻和寫入規則套到未知平台",
+        "報告區分已同步的文件面和唯讀的記憶面"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "khazix-skills-zh-tw",
+  "description": "數字生命卡茲克開源 AI Skills 的台灣正體中文（zh-TW）在地化版本：agent-cast、leader、storage-analyzer、neat-freak、hv-analysis、khazix-writer。",
+  "owner": {
+    "name": "KKKKhazix"
+  },
+  "plugins": [
+    {
+      "name": "khazix-skills-zh-tw",
+      "description": "Six practical skills in Traditional Chinese (Taiwan) for multi-agent collaboration, goal setting, research, writing, project closeout and storage analysis.",
+      "version": "1.4.4-zh-tw.1",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./agent-cast",
+        "./leader",
+        "./storage-analyzer",
+        "./neat-freak",
+        "./hv-analysis",
+        "./khazix-writer"
+      ]
+    }
+  ]
+}
