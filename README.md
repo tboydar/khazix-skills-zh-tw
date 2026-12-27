@@ -9,6 +9,7 @@
 <img src="./docs/assets/khazix-hero.svg" alt="Khazix Skills 台灣正體中文版：六個 MIT 授權的 Agent Skill" width="100%">
 
 [![License](https://img.shields.io/badge/License-MIT-3B82F6?style=for-the-badge)](./LICENSE)
+[![Validate skills](https://github.com/tboydar/khazix-skills-zh-tw/actions/workflows/validate.yml/badge.svg)](https://github.com/tboydar/khazix-skills-zh-tw/actions/workflows/validate.yml)
 [![Skills](https://img.shields.io/badge/Skills-6-10B981?style=for-the-badge)](#-skills)
 [![Language](https://img.shields.io/badge/Language-zh--TW%20%2F%20%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87-0EA5E9?style=for-the-badge)](#-本地化說明)
 [![AgentSkills](https://img.shields.io/badge/AgentSkills-Standard-8B5CF6?style=for-the-badge)](https://agentskills.io)
@@ -16,6 +17,8 @@
 ![Claude Code](https://img.shields.io/badge/Claude_Code-Skill-D97706?style=flat-square&logo=anthropic&logoColor=white)
 ![Codex](https://img.shields.io/badge/Codex-Skill-10B981?style=flat-square&logo=openai&logoColor=white)
 ![40+ Agents](https://img.shields.io/badge/40%2B_Agents-Compatible-3B82F6?style=flat-square)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Visual%20Guide-0EA5E9?style=flat-square)](https://tboydar.github.io/khazix-skills-zh-tw/visual-guide.html)
+[![Unit tests](https://img.shields.io/badge/unittest-60%20tests-3B82F6?style=flat-square)](https://github.com/tboydar/khazix-skills-zh-tw/actions/workflows/validate.yml)
 
 </div>
 
@@ -42,7 +45,7 @@
 
 ## 🗺 視覺化導覽
 
-完整的 **20 張 Mermaid 圖解、圖說與數據圖表**，以及原創 SVG 圖示的說明，請見 **[視覺化圖解 docs/visual-guide.md](./docs/visual-guide.md)**。以下是六個 Skill 的圖示與三張精選圖解。
+完整的 **20 張 Mermaid 圖解、圖說與數據圖表**，以及原創 SVG 圖示的說明，請見 **[視覺化圖解 docs/visual-guide.md](./docs/visual-guide.md)**；也可以直接閱讀 [線上視覺化導覽](https://tboydar.github.io/khazix-skills-zh-tw/visual-guide.html)（由 GitHub Pages 提供，Mermaid 會在瀏覽器渲染）。以下是六個 Skill 的圖示與三張精選圖解。
 
 <table>
 <tr>
@@ -177,7 +180,7 @@ codex plugin add khazix-skills-zh-tw@khazix-skills-zh-tw
 
 透過外掛安裝的 Skill 會帶 `khazix-skills-zh-tw:` 前綴（例如 `khazix-skills-zh-tw:leader`）。外掛和手動複製請選一種就好，不要兩邊都裝，免得清單出現兩份相同的 Skill。
 
-想直接下載壓縮檔或查看版本紀錄，請到 [Releases](https://github.com/tboydar/khazix-skills-zh-tw/releases)。有些第三方市場同步較慢，或會漏掉裡面的腳本和資料，完整版都以這個儲存庫和 Release 為準。
+想直接下載壓縮檔或查看版本紀錄，請到 [Releases](https://github.com/tboydar/khazix-skills-zh-tw/releases)，版本與在地化修訂紀錄另見 [CHANGELOG.md](./CHANGELOG.md)。有些第三方市場同步較慢，或會漏掉裡面的腳本和資料，完整版都以這個儲存庫和 Release 為準。
 
 ---
 
@@ -466,8 +469,9 @@ storage analysis
 - 六個 Skill 都在本儲存庫直接維護。`tests/evals/neat-freak/fixtures/` 裡的目錄是評測用的模擬專案，不會跟著 Skill 安裝，也不是什麼待清理的公司儲存庫。
 - [human-writing](https://github.com/KKKKhazix/human-writing) 是上游作者另外維護的通用中文寫作 Skill，和這裡的 `khazix-writer/`（個人寫作風格）定位不同，兩邊不是鏡像。
 - `.claude-plugin/marketplace.json` 負責把這六個 Skill 打包成一個外掛；具體的狀態流轉和本機寫入入口記在 [STATES.md](STATES.md)。
-- **視覺化文件**：完整 Mermaid 圖解、圖說、數據圖表與原創 SVG 圖示在 [docs/visual-guide.md](docs/visual-guide.md)；`agent-cast` 的場景與協作流程圖另見 [agent-cast/README.md](agent-cast/README.md)。圖示與橫幅為本儲存庫原創，沒有外部圖片依賴。
-- 改動請走 PR，由 [Validate skills](.github/workflows/validate.yml) 在 Ubuntu、macOS、Windows 三端執行測試和套件驗證。只改文件不會更動版本；實際安裝內容變更時才發布新版本。
+- **視覺化文件**：完整 Mermaid 圖解、圖說、數據圖表與原創 SVG 圖示在 [docs/visual-guide.md](docs/visual-guide.md)，也提供[線上視覺化導覽](https://tboydar.github.io/khazix-skills-zh-tw/visual-guide.html)；`agent-cast` 的場景與協作流程圖另見 [agent-cast/README.md](agent-cast/README.md)。圖示與橫幅為本儲存庫原創，沒有外部圖片依賴。
+- **線上文件**：[GitHub Pages](https://tboydar.github.io/khazix-skills-zh-tw/) 由 [scripts/build_site.py](scripts/build_site.py) 將 `README.md` 與 `docs/visual-guide.md` 轉成靜態頁面，再由 [.github/workflows/pages.yml](.github/workflows/pages.yml) 部署；Mermaid 以 CDN 載入的 Mermaid 11 在瀏覽器渲染，圖表原始碼與圖說仍以儲存庫內的 Markdown 為準。本機預覽可先安裝 `markdown==3.11.2`，再執行 `python -B scripts/build_site.py`，輸出在 `_site/`（已列在 `.gitignore`）。
+- 改動請走 PR，由 [Validate skills](.github/workflows/validate.yml) 在 Ubuntu、macOS、Windows 三端執行測試和套件驗證。版本與在地化修訂紀錄見 [CHANGELOG.md](./CHANGELOG.md) 與 [Releases](https://github.com/tboydar/khazix-skills-zh-tw/releases)：只改文件不會更動版本；實際安裝內容變更時才發布新版本。
 
 ---
 
