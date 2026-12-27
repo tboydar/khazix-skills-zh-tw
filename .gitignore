@@ -12,3 +12,6 @@ CLAUDE.md
 
 __pycache__/
 *.pyc
+
+# Generated GitHub Pages site
+_site/
